@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Logo n8n-workflow-umkm" width="96"></p>
+
 # Workflow n8n Contoh untuk UMKM
 
 Kumpulan workflow n8n kecil yang bisa diimpor dan disesuaikan untuk usaha kecil. Semua nama produk, harga, alamat, kontak, dan ID di repo ini adalah contoh placeholder, bukan data usaha atau pelanggan asli.
