@@ -1,37 +1,37 @@
-<p align="center"><img src="assets/logo.svg" alt="Logo n8n-workflow-umkm" width="96"></p>
+<p align="center"><img src="assets/logo.svg" alt="n8n-workflow-umkm logo" width="96"></p>
 
-# Workflow n8n Contoh untuk UMKM
+# n8n-workflow-umkm
 
-Kumpulan workflow n8n kecil yang bisa diimpor dan disesuaikan untuk usaha kecil. Semua nama produk, harga, alamat, kontak, dan ID di repo ini adalah contoh placeholder, bukan data usaha atau pelanggan asli.
+Ready-to-import n8n workflow examples for Indonesian small businesses (UMKM): FAQ chatbot, order logging, and customer follow-up reminders.
 
-## Isi repo
+![License MIT](https://img.shields.io/badge/license-MIT-green) ![n8n](https://img.shields.io/badge/n8n-workflows-orange)
 
-| Folder | Workflow | Kegunaan |
+## Features
+
+| Folder | Workflow | Purpose |
 | --- | --- | --- |
-| `01-chatbot-faq` | Chatbot FAQ Webhook | Menjawab katalog, harga, jam buka, dan alamat dari data contoh |
-| `02-pencatatan-order` | Pencatatan Order ke Spreadsheet | Menerima order webhook dan mencatatnya ke Google Sheets |
-| `03-pengingat-follow-up` | Pengingat Follow-up Pelanggan | Menyaring pelanggan yang perlu dihubungi setiap hari kerja |
+| `01-chatbot-faq` | FAQ chatbot webhook | Answers catalog, price, opening hours, and address questions from sample data |
+| `02-pencatatan-order` | Order logging to spreadsheet | Receives order webhooks and records them in Google Sheets |
+| `03-pengingat-follow-up` | Customer follow-up reminder | Filters customers who need a follow-up each working day |
 
-Setiap folder berisi `workflow.json` yang siap diimpor dan `README.md` berisi tujuan, cara impor, bagian yang wajib diganti, dan batasannya.
+Each folder contains an importable `workflow.json` and its own README with purpose, import steps, placeholders to replace, and limitations. All product names, prices, addresses, contacts, and IDs are placeholders, not real business or customer data.
 
-## Cara memakai
+## Usage
 
-1. Buka n8n Anda dan buat workflow baru.
-2. Klik menu titik tiga di kanan atas, pilih **Import from File**.
-3. Pilih `workflow.json` dari folder yang Anda inginkan.
-4. Baca README di folder tersebut dan ganti semua placeholder sebelum mengaktifkan workflow.
-5. Tes dulu dengan data contoh, periksa hasilnya, baru pakai untuk pelanggan asli.
+1. Open your n8n instance and create a new workflow.
+2. Choose **Import from File** from the top-right menu.
+3. Select `workflow.json` from the folder you want.
+4. Read that folder's README and replace every placeholder before activating.
+5. Test with sample data first, verify the result, then use it with real customers.
 
-## Peringatan keamanan
+## How it works
 
-Jangan menaruh kredensial di repo ini atau repo publik mana pun. Itu termasuk token API, kata sandi, kunci akses, nomor pelanggan asli, dan ID spreadsheet yang berisi data pelanggan.
+Each workflow is a small, self-contained n8n graph: a webhook or schedule trigger, simple data shaping, and one output step. Credentials live only in your n8n Credentials menu, never in the workflow files.
 
-Kredensial cukup disimpan di menu Credentials pada n8n Anda. File workflow yang dibagikan hanya boleh berisi placeholder seperti `GANTI_DENGAN_KREDENSIAL_ANDA`. Kalau kredensial asli tidak sengaja terunggah, segera cabut atau ganti kredensial tersebut, karena menghapusnya dari commit terbaru saja tidak cukup.
+## Limitations
 
-## Batasan
+These are starting examples, not production systems. Before real use, add webhook authentication, price validation against a trusted catalog, error handling, and customer-data privacy rules. Never commit real credentials, customer numbers, or spreadsheet IDs to a public repository; if one leaks, revoke it, deleting the commit is not enough.
 
-Workflow ini contoh awal, bukan sistem produksi siap pakai. Sebelum dipakai untuk usaha asli, tambahkan autentikasi webhook, validasi harga dari katalog tepercaya, penanganan error, dan aturan privasi data pelanggan sesuai kebutuhan Anda.
+## License
 
-## Lisensi
-
-MIT. Lihat file `LICENSE`.
+MIT. See [LICENSE](LICENSE).
