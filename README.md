@@ -35,3 +35,18 @@ These are starting examples, not production systems. Before real use, add webhoo
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Validating the examples
+
+Before importing or publishing a workflow, run the bundled validator
+(standard-library Python, no dependencies):
+
+```bash
+python3 tools/validate_workflows.py .
+python3 -m unittest discover -s tests
+```
+
+It checks that every `workflow.json` parses, ships inactive, has unique
+node names, only connects existing nodes, still carries the `GANTI`
+credential placeholder instead of a real credential id, and contains no
+token-shaped strings.
