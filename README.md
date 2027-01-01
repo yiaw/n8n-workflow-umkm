@@ -48,5 +48,6 @@ python3 -m unittest discover -s tests
 
 It checks that every `workflow.json` parses, ships inactive, has unique
 node names, only connects existing nodes, still carries the `GANTI`
-credential placeholder instead of a real credential id, and contains no
+credential and spreadsheet-id placeholders instead of real ids (including
+cached spreadsheet name/URL fields n8n adds on export), and contains no
 token-shaped strings.

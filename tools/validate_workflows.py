@@ -11,6 +11,9 @@ current directory):
 - every connection source and target refers to an existing node;
 - credential references still contain the ``GANTI`` placeholder, so a real
   credential id is never committed by accident;
+- spreadsheet ``documentId`` references (including cached name/URL fields
+  n8n adds on export) still contain the ``GANTI`` placeholder, so a real
+  spreadsheet id is never committed by accident;
 - no token-shaped strings (GitHub tokens, ``sk-...`` keys, bearer tokens).
 
 Standard library only. Exit code 0 when everything passes, 1 on any error,
@@ -64,6 +67,27 @@ def validate_workflow(data, raw_text):
                     "placeholder; refusing a possible real credential id"
                     % (name, cred_type)
                 )
+        document_id = (node.get("parameters") or {}).get("documentId")
+        if document_id is not None:
+            # n8n exports this as a resource locator dict; older exports
+            # may use a plain string. Cached fields can still carry the
+            # real spreadsheet name/URL after the value is replaced.
+            if isinstance(document_id, dict):
+                fields = {
+                    key: document_id.get(key)
+                    for key in ("value", "cachedResultName",
+                                "cachedResultUrl")
+                    if document_id.get(key)
+                } or {"value": ""}
+            else:
+                fields = {"value": document_id}
+            for field, value in fields.items():
+                if "GANTI" not in str(value):
+                    errors.append(
+                        "node %r documentId %s does not contain the GANTI "
+                        "placeholder; refusing a possible real spreadsheet "
+                        "id" % (name, field)
+                    )
     duplicates = sorted({n for n in names if names.count(n) > 1})
     if duplicates:
         errors.append("duplicate node names: %s" % ", ".join(duplicates))

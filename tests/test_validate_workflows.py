@@ -13,7 +13,10 @@ VALID = {
         {"name": "Webhook", "type": "n8n-nodes-base.webhook"},
         {"name": "Sheets", "type": "n8n-nodes-base.googleSheets",
          "credentials": {"googleSheetsOAuth2Api":
-                         {"id": "GANTI_DENGAN_KREDENSIAL_ANDA"}}},
+                         {"id": "GANTI_DENGAN_KREDENSIAL_ANDA"}},
+         "parameters": {"documentId": {
+             "__rl": True, "mode": "id",
+             "value": "GANTI_DENGAN_ID_SPREADSHEET_ANDA"}}},
     ],
     "connections": {
         "Webhook": {"main": [[{"node": "Sheets", "type": "main", "index": 0}]]}
@@ -37,6 +40,29 @@ class ValidateWorkflowTest(unittest.TestCase):
         data = copy.deepcopy(VALID)
         data["nodes"][1]["credentials"]["googleSheetsOAuth2Api"]["id"] = "abc123"
         self.assertTrue(any("GANTI" in e for e in self.check(data)))
+
+    def test_real_spreadsheet_id_is_rejected(self):
+        data = copy.deepcopy(VALID)
+        data["nodes"][1]["parameters"]["documentId"]["value"] = (
+            "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd")
+        self.assertTrue(any("documentId" in e and "GANTI" in e
+                            for e in self.check(data)))
+
+    def test_cached_spreadsheet_url_is_rejected(self):
+        # Replacing only the value still leaks the real id when n8n's
+        # cachedResultUrl from the original export is left behind.
+        data = copy.deepcopy(VALID)
+        data["nodes"][1]["parameters"]["documentId"]["cachedResultUrl"] = (
+            "https://docs.google.com/spreadsheets/d/"
+            "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd/edit")
+        self.assertTrue(any("cachedResultUrl" in e
+                            for e in self.check(data)))
+
+    def test_plain_string_spreadsheet_id_is_rejected(self):
+        data = copy.deepcopy(VALID)
+        data["nodes"][1]["parameters"]["documentId"] = (
+            "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd")
+        self.assertTrue(any("documentId" in e for e in self.check(data)))
 
     def test_unknown_connection_target_is_rejected(self):
         data = copy.deepcopy(VALID)
